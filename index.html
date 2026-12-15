@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff8fa">
+  <meta name="description" content="Une surprise d'anniversaire toute en douceur pour les 22 ans de Naya Fall, préparée avec affection par Cheikhou Niang.">
+  <title>Joyeux anniversaire Naya — 22 ans de lumière</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rose: #d65b83;
+      --rose-dark: #9c365d;
+      --rose-soft: #f7dce5;
+      --ink: #33252b;
+      --muted: #817178;
+      --paper: #fffafc;
+      --white: #fff;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button, a { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--rose-dark);
+      font-size: .73rem;
+      font-weight: 700;
+      letter-spacing: .19em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before { content: ""; width: 25px; height: 1px; background: currentColor; }
+    .serif { font-family: var(--serif); }
+    .topbar {
+      position: absolute;
+      z-index: 4;
+      inset: 0 0 auto;
+      padding: 27px 0;
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: .83rem; font-weight: 700; }
+    .brand-mark {
+      display: grid;
+      width: 34px;
+      height: 34px;
+      place-items: center;
+      border: 1px solid #e8b8c8;
+      border-radius: 50%;
+      color: var(--rose);
+      font-size: 1rem;
+    }
+    .nav { display: flex; gap: 31px; color: #66565e; font-size: .79rem; }
+    .nav a { transition: color .2s ease; }
+    .nav a:hover { color: var(--rose-dark); }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: 740px;
+      min-height: min(820px, 100svh);
+      align-items: center;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 82% 43%, rgba(245, 204, 218, .69), transparent 34%),
+        radial-gradient(ellipse at 7% 78%, rgba(255, 230, 238, .8), transparent 34%),
+        linear-gradient(115deg, #fffafc 8%, #fff6f9 52%, #fae9ef 100%);
+    }
+    .hero::after {
+      position: absolute;
+      right: -190px;
+      bottom: -425px;
+      width: 740px;
+      height: 740px;
+      border: 1px solid rgba(198, 104, 139, .16);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 35px rgba(255,255,255,.13), 0 0 0 70px rgba(255,255,255,.12);
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1.06fr .94fr;
+      align-items: center;
+      gap: 55px;
+      padding-top: 85px;
+      padding-bottom: 65px;
+    }
+    .hero-copy { padding: 25px 0; animation: rise .9s both; }
+    .hero h1 {
+      max-width: 650px;
+      margin: 22px 0 18px;
+      font-family: var(--serif);
+      font-size: clamp(3.35rem, 6.4vw, 6.1rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+    .hero h1 em { color: var(--rose); font-weight: 500; }
+    .hero-intro { max-width: 430px; margin: 0; color: #74656c; font-size: 1rem; line-height: 1.85; }
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 17px; margin-top: 31px; }
+    .button {
+      display: inline-flex;
+      min-height: 49px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 21px;
+      border: 0;
+      border-radius: 999px;
+      background: var(--rose);
+      color: var(--white);
+      cursor: pointer;
+      font-size: .82rem;
+      font-weight: 700;
+      box-shadow: 0 12px 25px rgba(195, 79, 119, .2);
+      transition: transform .2s ease, box-shadow .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); box-shadow: 0 16px 30px rgba(195, 79, 119, .28); }
+    .button-outline {
+      min-height: 45px;
+      padding-inline: 17px;
+      border: 1px solid #e8c5d0;
+      background: rgba(255,255,255,.46);
+      color: var(--rose-dark);
+      box-shadow: none;
+    }
+    .signature { color: var(--muted); font-size: .81rem; }
+    .signature strong { color: var(--ink); font-weight: 600; }
+    .hero-art { position: relative; width: min(100%, 440px); justify-self: center; animation: rise .9s .12s both; }
+    .hero-photo-frame {
+      position: relative;
+      width: min(100%, 380px);
+      margin: 0 auto;
+      padding: 11px 11px 49px;
+      transform: rotate(2.4deg);
+      border: 1px solid rgba(255,255,255,.8);
+      border-radius: 210px 210px 18px 18px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 30px 80px rgba(117, 56, 78, .16);
+    }
+    .hero-photo-frame img {
+      display: block;
+      width: 100%;
+      height: 490px;
+      object-fit: cover;
+      object-position: center 26%;
+      border-radius: 200px 200px 11px 11px;
+    }
+    .photo-caption {
+      position: absolute;
+      right: 0;
+      bottom: 13px;
+      left: 0;
+      color: #8d747e;
+      font-family: var(--serif);
+      font-size: 1rem;
+      font-style: italic;
+      text-align: center;
+    }
+    .orbit {
+      position: absolute;
+      z-index: 1;
+      display: grid;
+      width: 77px;
+      height: 77px;
+      place-items: center;
+      border: 1px solid rgba(223, 157, 179, .57);
+      border-radius: 50%;
+      background: rgba(255,255,255,.75);
+      color: var(--rose);
+      font-family: var(--serif);
+      font-size: 2rem;
+      box-shadow: 0 12px 30px rgba(148, 77, 104, .11);
+      animation: bob 4s ease-in-out infinite;
+    }
+    .orbit-one { top: 72px; left: 0; }
+    .orbit-two { right: 4px; bottom: 90px; animation-delay: -1.5s; }
+    .birthday-chip {
+      position: absolute;
+      z-index: 2;
+      top: 65%;
+      left: -20px;
+      padding: 12px 17px;
+      transform: rotate(-5deg);
+      border: 1px solid rgba(255,255,255,.95);
+      border-radius: 12px;
+      background: #fff;
+      color: #78636c;
+      font-size: .72rem;
+      box-shadow: 0 14px 35px rgba(101, 57, 73, .13);
+    }
+    .birthday-chip strong { display: block; color: var(--rose-dark); font-family: var(--serif); font-size: 1.02rem; }
+    .scroll-note {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transform: translateX(-50%);
+      color: #8f7e85;
+      font-size: .66rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .scroll-note::after { width: 38px; height: 1px; background: #d8b7c3; content: ""; }
+    section { scroll-margin-top: 30px; }
+    .intro-section { padding: 112px 0 103px; background: var(--white); }
+    .intro-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: 100px; align-items: start; }
+    .section-heading { margin: 17px 0 0; font-family: var(--serif); font-size: clamp(2.4rem, 4vw, 3.7rem); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
+    .section-heading em { color: var(--rose); }
+    .intro-copy { max-width: 560px; padding-top: 5px; color: #73656b; font-size: .96rem; line-height: 1.95; }
+    .intro-copy p { margin: 0 0 17px; }
+    .poem {
+      margin: 77px auto 0;
+      padding: 38px 28px;
+      border-top: 1px solid #f0dce3;
+      border-bottom: 1px solid #f0dce3;
+      color: #6b515b;
+      font-family: var(--serif);
+      font-size: clamp(1.3rem, 2.4vw, 2rem);
+      font-style: italic;
+      line-height: 1.65;
+      text-align: center;
+    }
+    .poem span { display: block; }
+    .memories-section { padding: 106px 0 112px; background: #fff8fa; }
+    .section-top { display: flex; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 38px; }
+    .section-top .section-heading { margin-bottom: 0; }
+    .section-note { max-width: 285px; margin: 0 0 6px; color: var(--muted); font-size: .83rem; line-height: 1.75; }
+    .gallery { display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: 105px; gap: 16px; }
+    .gallery-item {
+      position: relative;
+      grid-column: span 4;
+      grid-row: span 3;
+      overflow: hidden;
+      padding: 0;
+      border: 0;
+      border-radius: 13px;
+      background: #f2dce4;
+      cursor: zoom-in;
+      text-align: left;
+    }
+    .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-row: span 4; }
+    .gallery-item:nth-child(2) { grid-column: span 4; }
+    .gallery-item:nth-child(3) { grid-column: span 4; }
+    .gallery-item img { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .55s cubic-bezier(.2,.7,.2,1); }
+    .gallery-item:hover img { transform: scale(1.055); }
+    .gallery-label {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      left: 12px;
+      padding: 10px 12px;
+      border: 1px solid rgba(255,255,255,.48);
+      border-radius: 9px;
+      background: rgba(255,255,255,.83);
+      color: #4a3940;
+      font-family: var(--serif);
+      font-size: .98rem;
+      backdrop-filter: blur(7px);
+    }
+    .videos-section { padding: 105px 0 115px; background: #fff; }
+    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 37px; }
+    .video-card { overflow: hidden; border: 1px solid #f0e2e7; border-radius: 14px; background: #fff; box-shadow: 0 15px 40px rgba(86, 47, 62, .05); }
+    .video-card video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #f7e8ee; object-fit: cover; }
+    .video-card figcaption { padding: 16px 18px 18px; color: #76656d; font-size: .83rem; }
+    .video-card figcaption strong { display: block; margin-bottom: 4px; color: #45353c; font-family: var(--serif); font-size: 1.05rem; font-weight: 500; }
+    .letter-section {
+      position: relative;
+      overflow: hidden;
+      padding: 107px 0 115px;
+      background:
+        radial-gradient(ellipse at 87% 14%, rgba(255,255,255,.13), transparent 30%),
+        linear-gradient(135deg, #a84668, #c55d80 52%, #d77a97);
+      color: #fff;
+    }
+    .letter-section::before, .letter-section::after {
+      position: absolute;
+      width: 380px;
+      height: 380px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 50%;
+      content: "";
+    }
+    .letter-section::before { top: -230px; left: -90px; box-shadow: 0 0 0 30px rgba(255,255,255,.025), 0 0 0 60px rgba(255,255,255,.025); }
+    .letter-section::after { right: -200px; bottom: -270px; }
+    .letter-inner { position: relative; z-index: 1; width: min(720px, 100%); margin: 0 auto; text-align: center; }
+    .letter-section .eyebrow { color: #ffe5ed; }
+    .letter-section .section-heading { margin-top: 19px; color: #fff; }
+    .letter-teaser { max-width: 500px; margin: 19px auto 27px; color: rgba(255,255,255,.83); font-size: .91rem; line-height: 1.8; }
+    .letter-section .button { background: #fff; color: var(--rose-dark); box-shadow: 0 12px 30px rgba(93, 30, 52, .18); }
+    .letter-content {
+      max-height: 0;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: max-height .65s ease, opacity .5s ease, transform .5s ease, margin .5s ease, padding .5s ease;
+    }
+    .letter-content.is-open { max-height: 520px; margin-top: 36px; opacity: 1; transform: translateY(0); }
+    .letter-paper {
+      padding: 35px clamp(23px, 6vw, 55px);
+      border: 1px solid rgba(255,255,255,.67);
+      border-radius: 9px;
+      background: #fffafc;
+      color: #58464e;
+      box-shadow: 0 22px 60px rgba(93, 30, 52, .18);
+      text-align: left;
+    }
+    .letter-paper p { margin: 0 0 15px; font-family: var(--serif); font-size: 1.04rem; line-height: 1.85; }
+    .letter-paper .letter-sign { margin: 22px 0 0; color: var(--rose-dark); font-size: 1.2rem; font-style: italic; text-align: right; }
+    .footer { padding: 29px 0; background: #fff; color: #8b7b82; font-size: .75rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
+    .footer strong { color: #65525b; font-weight: 600; }
+    .lightbox {
+      position: fixed;
+      z-index: 10;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      border: 0;
+      background: rgba(38, 24, 31, .88);
+      color: #fff;
+    }
+    .lightbox::backdrop { background: rgba(38, 24, 31, .88); }
+    .lightbox figure { position: relative; max-width: min(88vw, 660px); max-height: 90vh; margin: 0; text-align: center; }
+    .lightbox img { display: block; max-width: 100%; max-height: 82vh; border: 6px solid rgba(255,255,255,.92); border-radius: 8px; object-fit: contain; }
+    .lightbox figcaption { padding-top: 12px; color: #f8e6ed; font-family: var(--serif); font-style: italic; }
+    .lightbox-close { position: absolute; z-index: 1; top: 17px; right: 22px; width: 43px; height: 43px; border: 1px solid rgba(255,255,255,.6); border-radius: 50%; background: transparent; color: #fff; cursor: pointer; font-size: 1.35rem; }
+    .confetti-piece { position: fixed; z-index: 12; top: -15px; width: 9px; height: 13px; pointer-events: none; animation: confetti-fall 2.7s ease-in forwards; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    @keyframes rise { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    @keyframes confetti-fall { to { transform: translate3d(var(--drift), 105vh, 0) rotate(760deg); opacity: .8; } }
+    @media (max-width: 800px) {
+      .hero { min-height: auto; }
+      .hero-grid { grid-template-columns: 1fr; gap: 30px; padding-top: 118px; padding-bottom: 78px; }
+      .hero-copy { max-width: 600px; margin-inline: auto; text-align: center; }
+      .hero .eyebrow { justify-content: center; }
+      .hero-intro { margin-inline: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-art { width: min(100%, 390px); }
+      .hero-photo-frame img { height: min(115vw, 455px); }
+      .orbit-one { left: -4px; }
+      .intro-grid { grid-template-columns: 1fr; gap: 22px; }
+      .intro-copy { max-width: 680px; }
+      .scroll-note { display: none; }
+      .gallery { grid-auto-rows: 88px; }
+      .gallery-item { grid-column: span 6; }
+      .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-row: span 4; }
+      .gallery-item:nth-child(2), .gallery-item:nth-child(3) { grid-column: span 6; }
+      .gallery-item:nth-child(5) { grid-column: span 12; grid-row: span 3; }
+    }
+    @media (max-width: 540px) {
+      .wrap { width: min(100% - 36px, 1120px); }
+      .topbar { padding: 19px 0; }
+      .nav { gap: 15px; font-size: .69rem; }
+      .nav a:nth-child(2) { display: none; }
+      .brand { font-size: .75rem; }
+      .hero-grid { padding-top: 109px; }
+      .hero h1 { font-size: clamp(3.2rem, 15vw, 4.5rem); }
+      .hero-intro { font-size: .91rem; }
+      .hero-photo-frame { width: min(86%, 340px); }
+      .hero-photo-frame img { height: 410px; }
+      .birthday-chip { left: -4px; }
+      .orbit { width: 61px; height: 61px; font-size: 1.6rem; }
+      .intro-section, .memories-section, .videos-section, .letter-section { padding-top: 78px; padding-bottom: 82px; }
+      .intro-grid { gap: 16px; }
+      .intro-copy { font-size: .9rem; }
+      .poem { margin-top: 50px; padding-inline: 8px; }
+      .section-top { display: block; }
+      .section-note { margin-top: 15px; }
+      .gallery { grid-auto-rows: 74px; gap: 10px; }
+      .gallery-item { border-radius: 9px; }
+      .gallery-label { right: 8px; bottom: 8px; left: 8px; padding: 8px; font-size: .84rem; }
+      .video-grid { grid-template-columns: 1fr; gap: 15px; }
+      .video-card video { aspect-ratio: 16 / 11; }
+      .letter-content.is-open { max-height: 650px; }
+      .letter-paper { padding: 25px 20px; }
+      .letter-paper p { font-size: .97rem; }
+      .footer-inner { flex-direction: column; align-items: center; text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a class="brand" href="#accueil" aria-label="Retour en haut de page">
+        <span class="brand-mark" aria-hidden="true">N</span>
+        <span>Un jour pour Naya</span>
+      </a>
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#histoire">Quelques mots</a>
+        <a href="#souvenirs">Souvenirs</a>
+        <a href="#lettre">La surprise</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="accueil">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">15 décembre · une journée à toi</span>
+          <h1>Joyeux anniversaire,<br><em>Naya.</em></h1>
+          <p class="hero-intro">Aujourd’hui, le monde a une bonne raison de sourire un peu plus fort : il y a 22 ans, une belle lumière est arrivée. Cette petite surprise est pour toi.</p>
+          <div class="hero-actions">
+            <a class="button" href="#histoire">Découvrir ton message <span aria-hidden="true">♡</span></a>
+            <span class="signature">Avec affection, <strong>Cheikhou Niang</strong></span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Portrait de Naya">
+          <span class="orbit orbit-one" aria-hidden="true">✦</span>
+          <span class="orbit orbit-two" aria-hidden="true">♡</span>
+          <div class="hero-photo-frame">
+            <img src="WhatsApp%20Image%202026-12-15%20at%2001.03.24.jpeg" alt="Naya, souriante, avec ses belles tresses">
+            <span class="photo-caption">La beauté d’être toi</span>
+          </div>
+          <div class="birthday-chip">Un nouveau chapitre<strong>22 ans de lumière ✨</strong></div>
+        </div>
+      </div>
+      <a class="scroll-note" href="#histoire">Il y a encore de jolis mots plus bas</a>
+    </section>
+
+    <section class="intro-section" id="histoire">
+      <div class="wrap">
+        <div class="intro-grid reveal">
+          <div>
+            <span class="eyebrow">Pour la personne que tu es</span>
+            <h2 class="section-heading">Certaines amitiés<br>font du bien à <em>la vie.</em></h2>
+          </div>
+          <div class="intro-copy">
+            <p>Naya, il y a des personnes qui rendent les journées plus douces rien qu’en étant elles-mêmes. Toi, tu as cette façon bien à toi d’apporter de la lumière autour de toi, et je voulais profiter de ce jour spécial pour te le rappeler.</p>
+            <p>Pour tes 22 ans, je te souhaite des éclats de rire qui durent, des rêves qui prennent leur envol, de belles surprises et tout l’amour que ton cœur mérite. Que cette nouvelle année t’ouvre des portes magnifiques.</p>
+            <p>Merci d’être cette amie précieuse. Aujourd’hui, cette page est à toi — et j’espère qu’elle te fera sourire autant que tu le mérites.</p>
+          </div>
+        </div>
+        <blockquote class="poem reveal">
+          <span>Vingt-deux bougies, et tant de rêves à cueillir,</span>
+          <span>des matins pleins d’espoir, mille raisons de sourire.</span>
+          <span>Que la vie te soit douce, lumineuse et jolie —</span>
+          <span>Joyeux anniversaire, Naya, et belle nouvelle vie. ♡</span>
+        </blockquote>
+      </div>
+    </section>
+
+    <section class="memories-section" id="souvenirs">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <div>
+            <span class="eyebrow">Des instants qui te ressemblent</span>
+            <h2 class="section-heading">Quelques pages<br>de <em>ton histoire.</em></h2>
+          </div>
+          <p class="section-note">Des petits fragments de toi, de tes sourires et de la belle personne que tu es. Clique sur une photo pour la voir en grand.</p>
+        </div>
+        <div class="gallery reveal" aria-label="Galerie de photos de Naya">
+          <button class="gallery-item" type="button" data-full="WhatsApp%20Image%202026-12-15%20at%2001.02.37.jpeg" data-caption="Un sourire qui illumine tout">
+            <img src="WhatsApp%20Image%202026-12-15%20at%2001.02.37.jpeg" alt="Portrait de Naya souriante en tenue blanche" loading="lazy">
+            <span class="gallery-label">Un sourire qui illumine tout</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="WhatsApp%20Image%202026-12-15%20at%2001.03.05%20%281%29.jpeg" data-caption="Un petit air de star">
+            <img src="WhatsApp%20Image%202026-12-15%20at%2001.03.05%20%281%29.jpeg" alt="Naya avec ses tresses et une veste en jean" loading="lazy">
+            <span class="gallery-label">Un petit air de star</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="WhatsApp%20Image%202026-12-15%20at%2001.03.05%20%282%29.jpeg" data-caption="La douceur dans les gestes">
+            <img src="WhatsApp%20Image%202026-12-15%20at%2001.03.05%20%282%29.jpeg" alt="Naya souriante en tenue professionnelle" loading="lazy">
+            <span class="gallery-label">La douceur dans les gestes</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="WhatsApp%20Image%202026-12-15%20at%2001.03.05.jpeg" data-caption="Toujours cette belle énergie">
+            <img src="WhatsApp%20Image%202026-12-15%20at%2001.03.05.jpeg" alt="Naya pose avec un grand sourire" loading="lazy">
+            <span class="gallery-label">Toujours cette belle énergie</span>
+          </button>
+          <button class="gallery-item" type="button" data-full="WhatsApp%20Image%202026-12-15%20at%2001.03.21.jpeg" data-caption="Simplement toi, et c’est déjà beaucoup">
+            <img src="WhatsApp%20Image%202026-12-15%20at%2001.03.21.jpeg" alt="Portrait de Naya avec ses longues tresses" loading="lazy">
+            <span class="gallery-label">Simplement toi, et c’est déjà beaucoup</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="videos-section" aria-labelledby="videos-title">
+      <div class="wrap">
+        <div class="section-top reveal">
+          <div>
+            <span class="eyebrow">Petits souvenirs en mouvement</span>
+            <h2 class="section-heading" id="videos-title">Parce que les sourires<br>se gardent <em>aussi en vidéo.</em></h2>
+          </div>
+          <p class="section-note">Quelques instants choisis juste pour toi. Appuie sur lecture pour les revoir.</p>
+        </div>
+        <div class="video-grid reveal">
+          <figure class="video-card">
+            <video controls playsinline preload="metadata" poster="WhatsApp%20Image%202026-12-15%20at%2001.02.37.jpeg">
+              <source src="WhatsApp%20Video%202026-12-15%20at%2001.02.43.mp4" type="video/mp4">
+              Ton navigateur ne peut pas lire cette vidéo.
+            </video>
+            <figcaption><strong>Un peu de bonne humeur</strong>Un instant capturé, un sourire à garder.</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="metadata" poster="WhatsApp%20Image%202026-12-15%20at%2001.03.05.jpeg">
+              <source src="WhatsApp%20Video%202026-12-15%20at%2001.02.55.mp4" type="video/mp4">
+              Ton navigateur ne peut pas lire cette vidéo.
+            </video>
+            <figcaption><strong>Un petit moment rien qu’à toi</strong>Parce que tes souvenirs méritent leur place ici.</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="metadata" poster="WhatsApp%20Image%202026-12-15%20at%2001.03.24.jpeg">
+              <source src="WhatsApp%20Video%202026-12-15%20at%2001.03.04.mp4" type="video/mp4">
+              Ton navigateur ne peut pas lire cette vidéo.
+            </video>
+            <figcaption><strong>Encore un sourire à revoir</strong>Un joli souvenir pour une jolie journée.</figcaption>
+          </figure>
+          <figure class="video-card">
+            <video controls playsinline preload="metadata" poster="WhatsApp%20Image%202026-12-15%20at%2001.03.21.jpeg">
+              <source src="WhatsApp%20Video%202026-12-15%20at%2001.03.18.mp4" type="video/mp4">
+              Ton navigateur ne peut pas lire cette vidéo.
+            </video>
+            <figcaption><strong>Pour célébrer ta belle énergie</strong>Que cette année t’en apporte encore plus.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="letter-section" id="lettre">
+      <div class="wrap letter-inner reveal">
+        <span class="eyebrow">Une dernière petite surprise</span>
+        <h2 class="section-heading">J’ai gardé le plus<br>important pour <em>la fin.</em></h2>
+        <p class="letter-teaser">Il y a des choses qu’on ne dit pas assez souvent. Alors aujourd’hui, j’ai pris le temps de t’écrire quelques lignes.</p>
+        <button class="button" id="open-letter" type="button" aria-expanded="false" aria-controls="letter-content">Ouvrir ta lettre <span aria-hidden="true">♡</span></button>
+        <div class="letter-content" id="letter-content">
+          <div class="letter-paper">
+            <p>Ma chère Naya,</p>
+            <p>En ce jour de tes 22 ans, je voulais simplement te dire à quel point je suis heureux de t’avoir comme meilleure amie. Ta présence compte, ton sourire fait du bien, et je souhaite que tu n’oublies jamais la belle personne que tu es.</p>
+            <p>Que cette nouvelle année t’apporte de la paix, des projets qui te passionnent, des gens sincères autour de toi et de belles raisons de croire en tes rêves. Continue d’avancer à ta façon : tu as déjà tant de lumière en toi.</p>
+            <p>Profite de ta journée, laisse-toi célébrer et garde une grande place pour tous les beaux moments qui arrivent. Tu le mérites tellement.</p>
+            <p class="letter-sign">Joyeux anniversaire, ma meilleure amie.<br>Ton ami, Cheikhou Niang ♡</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>Fait avec <span aria-label="amour">♡</span> pour <strong>Naya Fall</strong></span>
+      <span>15 décembre 2026 · 22 ans de lumière</span>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" id="lightbox" aria-label="Photo agrandie">
+    <button class="lightbox-close" type="button" aria-label="Fermer la photo">×</button>
+    <figure>
+      <img src="" alt="">
+      <figcaption></figcaption>
+    </figure>
+  </dialog>
+
+  <script>
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
+
+    const lightbox = document.querySelector("#lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const lightboxCaption = lightbox.querySelector("figcaption");
+    document.querySelectorAll(".gallery-item").forEach((item) => {
+      item.addEventListener("click", () => {
+        lightboxImage.src = item.dataset.full;
+        lightboxImage.alt = item.querySelector("img").alt;
+        lightboxCaption.textContent = item.dataset.caption;
+        lightbox.showModal();
+      });
+    });
+    lightbox.querySelector(".lightbox-close").addEventListener("click", () => lightbox.close());
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) lightbox.close();
+    });
+    lightbox.addEventListener("close", () => { lightboxImage.src = ""; });
+
+    const letterButton = document.querySelector("#open-letter");
+    const letterContent = document.querySelector("#letter-content");
+    letterButton.addEventListener("click", () => {
+      const isOpen = letterButton.getAttribute("aria-expanded") === "true";
+      letterButton.setAttribute("aria-expanded", String(!isOpen));
+      letterButton.innerHTML = isOpen ? 'Ouvrir ta lettre <span aria-hidden="true">♡</span>' : 'Refermer la lettre <span aria-hidden="true">♡</span>';
+      letterContent.classList.toggle("is-open", !isOpen);
+      if (!isOpen) celebrate();
+    });
+
+    function celebrate() {
+      const colors = ["#f5b5c9", "#f7dca7", "#fff", "#e7a5bc", "#d9c0ef"];
+      for (let index = 0; index < 85; index += 1) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}vw`;
+        piece.style.backgroundColor = colors[index % colors.length];
+        piece.style.setProperty("--drift", `${(Math.random() - .5) * 190}px`);
+        piece.style.animationDelay = `${Math.random() * .8}s`;
+        document.body.appendChild(piece);
+        window.setTimeout(() => piece.remove(), 3600);
+      }
+    }
+  </script>
+</body>
+</html>
