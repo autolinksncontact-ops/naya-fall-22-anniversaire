@@ -313,7 +313,7 @@
       transform: translateY(10px);
       transition: max-height .65s ease, opacity .5s ease, transform .5s ease, margin .5s ease, padding .5s ease;
     }
-    .letter-content.is-open { max-height: 520px; margin-top: 36px; opacity: 1; transform: translateY(0); }
+    .letter-content.is-open { max-height: 560px; margin-top: 36px; opacity: 1; transform: translateY(0); }
     .letter-paper {
       padding: 35px clamp(23px, 6vw, 55px);
       border: 1px solid rgba(255,255,255,.67);
@@ -324,7 +324,9 @@
       text-align: left;
     }
     .letter-paper p { margin: 0 0 15px; font-family: var(--serif); font-size: 1.04rem; line-height: 1.85; }
-    .letter-paper .letter-sign { margin: 22px 0 0; color: var(--rose-dark); font-size: 1.2rem; font-style: italic; text-align: right; }
+    .letter-signature { display: flex; align-items: center; justify-content: flex-end; gap: 16px; margin-top: 22px; }
+    .letter-signature img { width: 66px; height: 66px; flex: 0 0 auto; border: 3px solid #fff; border-radius: 50%; object-fit: cover; object-position: center 27%; box-shadow: 0 5px 16px rgba(90, 48, 65, .15); }
+    .letter-paper .letter-sign { margin: 0; color: var(--rose-dark); font-size: 1.2rem; font-style: italic; text-align: right; }
     .footer { padding: 29px 0; background: #fff; color: #8b7b82; font-size: .75rem; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; }
     .footer strong { color: #65525b; font-weight: 600; }
@@ -393,9 +395,11 @@
       .gallery-label { right: 8px; bottom: 8px; left: 8px; padding: 8px; font-size: .84rem; }
       .video-grid { grid-template-columns: 1fr; gap: 15px; }
       .video-card video { aspect-ratio: 16 / 11; }
-      .letter-content.is-open { max-height: 650px; }
+      .letter-content.is-open { max-height: 700px; }
       .letter-paper { padding: 25px 20px; }
       .letter-paper p { font-size: .97rem; }
+      .letter-signature { gap: 12px; }
+      .letter-signature img { width: 56px; height: 56px; }
       .footer-inner { flex-direction: column; align-items: center; text-align: center; }
     }
     @media (prefers-reduced-motion: reduce) {
@@ -550,7 +554,10 @@
             <p>En ce jour de tes 22 ans, je voulais simplement te dire à quel point je suis heureux de t’avoir comme meilleure amie. Ta présence compte, ton sourire fait du bien, et je souhaite que tu n’oublies jamais la belle personne que tu es.</p>
             <p>Que cette nouvelle année t’apporte de la paix, des projets qui te passionnent, des gens sincères autour de toi et de belles raisons de croire en tes rêves. Continue d’avancer à ta façon : tu as déjà tant de lumière en toi.</p>
             <p>Profite de ta journée, laisse-toi célébrer et garde une grande place pour tous les beaux moments qui arrivent. Tu le mérites tellement.</p>
-            <p class="letter-sign">Joyeux anniversaire, ma meilleure amie.<br>Ton ami, Cheikhou Niang ♡</p>
+            <div class="letter-signature">
+              <img src="img%20Cheikhou.jpeg" alt="Portrait de Cheikhou, l’ami qui a préparé cette surprise">
+              <p class="letter-sign">Joyeux anniversaire, ma meilleure amie.<br>Ton ami, Cheikhou Niang ♡</p>
+            </div>
           </div>
         </div>
       </div>
