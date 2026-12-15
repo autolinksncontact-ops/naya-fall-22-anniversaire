@@ -352,13 +352,13 @@
       position: fixed;
       z-index: 10;
       inset: 0;
-      display: grid;
       place-items: center;
       padding: 24px;
       border: 0;
       background: rgba(38, 24, 31, .88);
       color: #fff;
     }
+    .lightbox[open] { display: grid; }
     .lightbox::backdrop { background: rgba(38, 24, 31, .88); }
     .lightbox figure { position: relative; max-width: min(88vw, 660px); max-height: 90vh; margin: 0; text-align: center; }
     .lightbox img { display: block; max-width: 100%; max-height: 82vh; border: 6px solid rgba(255,255,255,.92); border-radius: 8px; object-fit: contain; }
