@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="is-waiting">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -49,6 +49,8 @@
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
+    html.is-waiting,
+    body.is-waiting { overflow: hidden; }
     .welcome-screen {
       position: fixed;
       z-index: 20;
@@ -604,7 +606,7 @@
     }
   </style>
 </head>
-<body>
+<body class="is-waiting">
   <dialog class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title" aria-describedby="welcome-description">
     <div class="welcome-card">
       <span class="welcome-mark" aria-hidden="true">✦</span>
@@ -817,6 +819,10 @@
       }
     }
 
+    welcomeScreen.addEventListener("close", () => {
+      document.documentElement.classList.remove("is-waiting");
+      document.body.classList.remove("is-waiting");
+    });
     welcomeScreen.showModal();
     openSurpriseButton.addEventListener("click", () => {
       openSurpriseButton.disabled = true;
