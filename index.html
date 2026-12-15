@@ -49,6 +49,168 @@
       font-family: var(--sans);
       -webkit-font-smoothing: antialiased;
     }
+    .welcome-screen {
+      position: fixed;
+      z-index: 20;
+      inset: 0;
+      width: 100%;
+      max-width: none;
+      height: 100%;
+      max-height: none;
+      margin: 0;
+      padding: 24px;
+      overflow: auto;
+      border: 0;
+      background:
+        radial-gradient(ellipse at 12% 12%, rgba(255,255,255,.92), transparent 34%),
+        radial-gradient(ellipse at 90% 86%, rgba(245,198,215,.6), transparent 38%),
+        linear-gradient(145deg, #fff8fb, #fae7ee);
+      color: var(--ink);
+      transition: opacity .72s ease, transform .72s ease;
+    }
+    .welcome-screen[open] { display: grid; place-items: center; }
+    .welcome-screen::backdrop { background: #fff8fb; }
+    .welcome-screen.is-opening { opacity: 0; transform: scale(1.035); pointer-events: none; }
+    .welcome-card {
+      position: relative;
+      width: min(100%, 430px);
+      padding: 39px 34px 32px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.92);
+      border-radius: 24px;
+      background: rgba(255,255,255,.78);
+      box-shadow: 0 30px 90px rgba(134,61,88,.16), inset 0 1px rgba(255,255,255,.9);
+      text-align: center;
+      backdrop-filter: blur(12px);
+      animation: welcome-arrive .8s both;
+      transition: transform .72s cubic-bezier(.2,.8,.2,1);
+    }
+    .welcome-card::before {
+      position: absolute;
+      top: -110px;
+      right: -70px;
+      width: 205px;
+      height: 205px;
+      border: 1px solid rgba(214,91,131,.14);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 24px rgba(214,91,131,.035), 0 0 0 48px rgba(214,91,131,.025);
+      pointer-events: none;
+    }
+    .welcome-screen.is-opening .welcome-card { transform: translateY(-12px) scale(.96); }
+    .welcome-mark {
+      position: relative;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      margin: 0 auto 15px;
+      place-items: center;
+      border: 1px solid #efd0db;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--rose);
+      font-size: 1.1rem;
+    }
+    .welcome-eyebrow { position: relative; }
+    .gift-box {
+      position: relative;
+      width: 116px;
+      height: 100px;
+      margin: 21px auto 18px;
+      animation: gift-float 2.8s ease-in-out infinite;
+      transition: transform .45s ease, opacity .4s ease;
+    }
+    .gift-base {
+      position: absolute;
+      bottom: 0;
+      left: 12px;
+      width: 92px;
+      height: 65px;
+      border-radius: 8px 8px 12px 12px;
+      background: linear-gradient(145deg, #e67899, #c44c73);
+      box-shadow: 0 15px 25px rgba(180,67,103,.2);
+    }
+    .gift-lid {
+      position: absolute;
+      z-index: 2;
+      top: 21px;
+      left: 0;
+      width: 116px;
+      height: 23px;
+      transform: rotate(-3deg);
+      border-radius: 7px;
+      background: linear-gradient(145deg, #f29db5, #d96589);
+    }
+    .gift-ribbon {
+      position: absolute;
+      z-index: 3;
+      top: 17px;
+      left: 51px;
+      width: 15px;
+      height: 80px;
+      border-radius: 5px;
+      background: #fff1b7;
+    }
+    .gift-bow {
+      position: absolute;
+      z-index: 4;
+      top: 3px;
+      width: 29px;
+      height: 21px;
+      border: 6px solid #fff1b7;
+      border-radius: 50% 50% 8px 50%;
+    }
+    .gift-bow-left { left: 34px; transform: rotate(27deg); }
+    .gift-bow-right { right: 32px; transform: scaleX(-1) rotate(27deg); }
+    .welcome-title {
+      position: relative;
+      margin: 0;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 9vw, 3.15rem);
+      font-weight: 500;
+      letter-spacing: -.045em;
+      line-height: 1.08;
+    }
+    .welcome-title em { color: var(--rose); font-weight: 500; }
+    .welcome-description {
+      max-width: 310px;
+      margin: 13px auto 21px;
+      color: #76656d;
+      font-size: .9rem;
+      line-height: 1.75;
+    }
+    .welcome-button { width: 100%; min-height: 55px; font-size: .9rem; }
+    .welcome-signature { display: block; margin-top: 16px; color: #8a7880; font-family: var(--serif); font-size: .92rem; font-style: italic; }
+    .music-toggle {
+      position: fixed;
+      z-index: 6;
+      right: 18px;
+      bottom: 18px;
+      display: grid;
+      width: 48px;
+      height: 48px;
+      place-items: center;
+      border: 1px solid #e8c5d0;
+      border-radius: 50%;
+      background: rgba(255,255,255,.94);
+      color: var(--rose-dark);
+      cursor: pointer;
+      font-size: 1.2rem;
+      box-shadow: 0 7px 22px rgba(93,30,52,.16);
+    }
+    .music-toggle[hidden] { display: none; }
+    .visually-hidden {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0,0,0,0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @keyframes welcome-arrive { from { opacity: 0; transform: translateY(18px) scale(.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes gift-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
     button, a { font: inherit; }
     button { color: inherit; }
     a { color: inherit; text-decoration: none; }
@@ -392,6 +554,8 @@
     }
     @media (max-width: 540px) {
       .wrap { width: min(100% - 36px, 1120px); }
+      .welcome-screen { padding: 18px; }
+      .welcome-card { padding: 31px 23px 26px; }
       .topbar { padding: 19px 0; }
       .nav { gap: 15px; font-size: .69rem; }
       .nav a:nth-child(2) { display: none; }
@@ -425,6 +589,15 @@
       .letter-signature img { width: 56px; height: 56px; }
       .footer-inner { flex-direction: column; align-items: center; text-align: center; }
     }
+    @media (max-width: 540px) and (max-height: 600px) {
+      .welcome-screen { padding-block: 10px; }
+      .welcome-card { padding: 18px 23px 17px; }
+      .welcome-mark { width: 30px; height: 30px; margin-bottom: 8px; }
+      .gift-box { height: 68px; margin: 12px auto 4px; transform: scale(.68); transform-origin: center top; animation: none; }
+      .welcome-title { font-size: clamp(2rem, 8vw, 2.7rem); }
+      .welcome-description { margin: 8px auto 12px; line-height: 1.55; }
+      .welcome-signature { margin-top: 10px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
       .reveal { opacity: 1; transform: none; }
@@ -432,6 +605,28 @@
   </style>
 </head>
 <body>
+  <dialog class="welcome-screen" id="welcome-screen" aria-labelledby="welcome-title" aria-describedby="welcome-description">
+    <div class="welcome-card">
+      <span class="welcome-mark" aria-hidden="true">✦</span>
+      <span class="eyebrow welcome-eyebrow">Une surprise pour toi, Naya</span>
+      <div class="gift-box" aria-hidden="true">
+        <span class="gift-bow gift-bow-left"></span>
+        <span class="gift-bow gift-bow-right"></span>
+        <span class="gift-lid"></span>
+        <span class="gift-base"></span>
+        <span class="gift-ribbon"></span>
+      </div>
+      <h2 class="welcome-title" id="welcome-title">Naya, ton jour<br><em>commence ici.</em></h2>
+      <p class="welcome-description" id="welcome-description">J’ai préparé quelque chose rien que pour toi. Appuie sur le bouton et laisse-toi surprendre.</p>
+      <button class="button welcome-button" id="open-surprise" type="button" autofocus>Ouvrir ma surprise <span aria-hidden="true">♡</span></button>
+      <span class="welcome-signature">Avec tendresse, Cheikhou</span>
+    </div>
+  </dialog>
+  <audio id="birthday-music" loop preload="metadata" hidden>
+    <source src="Maabo%20-%20HBD%20%28Round%208%29%20-%20Clip%20Officiel.mp3" type="audio/mpeg">
+  </audio>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Mettre la musique en pause" aria-pressed="true" hidden>♫</button>
+  <span class="visually-hidden" id="music-status" role="status" aria-live="polite"></span>
   <header class="topbar">
     <div class="wrap topbar-inner">
       <a class="brand" href="#accueil" aria-label="Retour en haut de page">
@@ -451,7 +646,7 @@
       <div class="wrap hero-grid">
         <div class="hero-copy">
           <span class="eyebrow">15 décembre · une journée à toi</span>
-          <h1>Joyeux anniversaire,<br><em>Naya.</em></h1>
+          <h1 tabindex="-1">Joyeux anniversaire,<br><em>Naya.</em></h1>
           <p class="hero-intro">Aujourd’hui, le monde a une bonne raison de sourire un peu plus fort : il y a 21 ans, une belle lumière est arrivée. Cette petite surprise est pour toi.</p>
           <div class="hero-actions">
             <a class="button" href="#histoire">Découvrir ton message <span aria-hidden="true">♡</span></a>
@@ -596,6 +791,56 @@
   </dialog>
 
   <script>
+    const welcomeScreen = document.querySelector("#welcome-screen");
+    const openSurpriseButton = document.querySelector("#open-surprise");
+    const birthdayMusic = document.querySelector("#birthday-music");
+    const musicToggle = document.querySelector("#music-toggle");
+    const musicStatus = document.querySelector("#music-status");
+    const heroTitle = document.querySelector(".hero h1");
+
+    function updateMusicControl(isPlaying) {
+      musicToggle.hidden = false;
+      musicToggle.setAttribute("aria-pressed", String(isPlaying));
+      musicToggle.setAttribute("aria-label", isPlaying ? "Mettre la musique en pause" : "Relancer la musique");
+      musicToggle.textContent = isPlaying ? "♫" : "♪";
+    }
+
+    async function startBirthdayMusic() {
+      try {
+        await birthdayMusic.play();
+        updateMusicControl(true);
+        musicStatus.textContent = "La musique d’anniversaire joue en arrière-plan.";
+      } catch (error) {
+        console.error("La musique d’anniversaire n’a pas pu démarrer.", error);
+        updateMusicControl(false);
+        musicStatus.textContent = "La musique n’a pas pu démarrer. Appuie sur le bouton musique pour réessayer.";
+      }
+    }
+
+    welcomeScreen.showModal();
+    openSurpriseButton.addEventListener("click", () => {
+      openSurpriseButton.disabled = true;
+      welcomeScreen.classList.add("is-opening");
+      celebrate();
+      void startBirthdayMusic();
+      window.setTimeout(() => {
+        welcomeScreen.close();
+        welcomeScreen.classList.remove("is-opening");
+        heroTitle.focus({ preventScroll: true });
+      }, 760);
+    });
+
+    musicToggle.addEventListener("click", () => {
+      if (birthdayMusic.paused) {
+        void startBirthdayMusic();
+        return;
+      }
+
+      birthdayMusic.pause();
+      updateMusicControl(false);
+      musicStatus.textContent = "La musique d’anniversaire est en pause.";
+    });
+
     const revealObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
