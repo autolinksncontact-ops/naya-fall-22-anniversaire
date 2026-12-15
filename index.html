@@ -295,9 +295,9 @@
       backdrop-filter: blur(7px);
     }
     .videos-section { padding: 105px 0 115px; background: #fff; }
-    .video-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 37px; }
-    .video-card { overflow: hidden; border: 1px solid #f0e2e7; border-radius: 14px; background: #fff; box-shadow: 0 15px 40px rgba(86, 47, 62, .05); }
-    .video-card video { display: block; width: 100%; aspect-ratio: 16 / 10; background: #f7e8ee; object-fit: cover; }
+    .video-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 37px; }
+    .video-card { overflow: hidden; margin: 0; border: 1px solid #f0e2e7; border-radius: 14px; background: #fff; box-shadow: 0 15px 40px rgba(86, 47, 62, .05); }
+    .video-card video { display: block; width: 100%; aspect-ratio: 9 / 16; background: #f7e8ee; object-fit: contain; }
     .video-card figcaption { padding: 16px 18px 18px; color: #76656d; font-size: .83rem; }
     .video-card figcaption strong { display: block; margin-bottom: 4px; color: #45353c; font-family: var(--serif); font-size: 1.05rem; font-weight: 500; }
     .letter-section {
@@ -383,6 +383,7 @@
       .intro-grid { grid-template-columns: 1fr; gap: 22px; }
       .intro-copy { max-width: 680px; }
       .scroll-note { display: none; }
+      .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .gallery { grid-auto-rows: 88px; }
       .gallery-item { grid-column: span 6; }
       .gallery-item:nth-child(1), .gallery-item:nth-child(4) { grid-row: span 4; }
@@ -411,8 +412,9 @@
       .gallery { grid-auto-rows: 74px; gap: 10px; }
       .gallery-item { border-radius: 9px; }
       .gallery-label { right: 8px; bottom: 8px; left: 8px; padding: 8px; font-size: .84rem; }
-      .video-grid { grid-template-columns: 1fr; gap: 15px; }
-      .video-card video { aspect-ratio: 16 / 11; }
+      .video-grid { gap: 12px; }
+      .video-card figcaption { padding: 11px 10px 13px; font-size: .73rem; }
+      .video-card figcaption strong { font-size: .92rem; }
       .letter-content.is-open { max-height: 700px; }
       .letter-paper { padding: 25px 20px; }
       .letter-paper p { font-size: .97rem; }
